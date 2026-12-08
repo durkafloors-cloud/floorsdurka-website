@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.idea/
+references/extracted/
+review/
+playwright-report/
+test-results/

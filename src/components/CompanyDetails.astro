@@ -1,0 +1,12 @@
+---
+import { business } from '../content';
+---
+<address>
+  <strong>{business.name}</strong><br />
+  {business.street}<br />
+  {business.city}<br />
+  {business.country}<br />
+  tel. <a href={business.tel}>{business.phone}</a><br />
+  e-mail: <a href={`mailto:${business.email}`}>{business.email}</a><br />
+  NIP {business.nip}
+</address>

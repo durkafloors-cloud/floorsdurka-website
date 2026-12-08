@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import herringbone from '../assets/herringbone.webp';
+import { experience } from '../content';
+---
+<section class="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <h2 id="experience-title">Podłogi dla każdego - lata doświadczeń</h2>
+    <div class="experience-grid">
+      <ol>
+        {experience.map(({ title, text }, index) => (
+          <li>
+            <span class="number" aria-hidden="true">{index + 1}</span>
+            <div><h3>{title}</h3><p>{text}</p></div>
+          </li>
+        ))}
+      </ol>
+      <Image src={herringbone} alt="Detal jasnego drewnianego parkietu w jodełkę" />
+    </div>
+  </div>
+</section>

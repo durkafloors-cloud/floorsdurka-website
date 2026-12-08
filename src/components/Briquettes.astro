@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import collage from '../assets/briquettes.webp';
+import { briquettes } from '../content';
+---
+<section class="briquettes" aria-labelledby="briquettes-title">
+  <div class="wrap briquettes-grid">
+    <div>
+      <h2 id="briquettes-title">{briquettes.title}</h2>
+      <p>{briquettes.text}</p>
+      <div class="actions">
+        <a class="button" href="/oferta#brykiety">Informacje</a>
+        <a href="/kontakt">Szczegóły</a>
+      </div>
+    </div>
+    <Image src={collage} alt="Brykiety opałowe oznaczone jako Nestro, Ruf i Piny Kay" widths={[400, collage.width]} sizes="(max-width: 700px) 92vw, 42vw" />
+  </div>
+</section>
