@@ -32,11 +32,13 @@ Test sam uruchamia lokalny podgląd Wrangler. Aby skorzystać z zainstalowanego 
 
 ## Cloudflare Workers Builds
 
-Publikacja wymaga zgody właściciela na treść, zdjęcia oraz konfigurację i akceptacji tekstów prawnych. [Konfiguracja Wrangler](wrangler.jsonc) wskazuje Worker `floorsdurka-website`. Przed wydaniem sprawdź jego istniejące powiązania, domeny i trasy w panelu Cloudflare.
+Wygląd strony został zaakceptowany po lokalnym przeglądzie. Wydanie v1.0.0 wymaga zatwierdzonych tekstów prawnych, akceptacji treści biznesowych, weryfikacji konfiguracji i wyraźnej zgody na publikację. [Konfiguracja Wrangler](wrangler.jsonc) wskazuje Worker `floorsdurka-website`. Przed wydaniem potwierdź w panelu Cloudflare, że to właściwy Worker produkcyjny, oraz sprawdź jego powiązania, domeny i trasy.
 
 W Workers Builds użyj katalogu głównego repozytorium i gałęzi produkcyjnej `main`, potwierdzonej przez właściciela. Wersję Node.js 24 wskazuje [plik .nvmrc](.nvmrc). Polecenie kompilacji to `npm run build`, polecenie wdrożenia to `npx wrangler deploy`, a polecenie natywnego podglądu to `npx wrangler preview`. Zasoby produkcji i podglądu pochodzą z `dist/`. Pusty blok `previews` włącza obsługę natywnego podglądu bez dodatkowych powiązań w repozytorium. Lokalny `npm run preview` uruchamia serwer testowy. [Ustawienia gałęzi i podglądów Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
 
 Domyślna kompilacja ma zakaz indeksowania i pustą mapę strony. Po zatwierdzeniu publikacji ustaw `PUBLIC_SITE_RELEASE=true` tylko dla produkcji. Zatwierdzenie podstron prawnych obejmuje aktualizację ich treści, znaczników indeksowania i mapy strony zgodnie z decyzją właściciela.
+
+Scalenie zmian do `main` może uruchomić wdrożenie przez Workers Builds. Zaczekaj na wyraźną zgodę na wydanie i wykonaj kroki z [listy kontrolnej wydania v1.0.0](docs/RELEASE-CHECKLIST.md).
 
 ## Przegląd zmian
 

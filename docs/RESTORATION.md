@@ -62,3 +62,5 @@ The [Restoration CI workflow](../.github/workflows/ci.yml) runs on pull requests
 The review update passed clean `npm ci`, `npm run check`, `npm run build` and `npm test` locally. All 11 Chromium tests passed against two local Wrangler servers. Coverage includes internal link destinations and fragments, decoded image candidates and favicon, accessibility scans on all five pages and the 404 at 1440 and 390 px, and production and preview crawler metadata. The local release fixture verified that both legal drafts retain noindex metadata and headers and stay outside the sitemap. axe reports include checks that still require human judgment.
 
 [Draft PR #1](https://github.com/durkafloors-cloud/floorsdurka-website/pull/1) tracks the review on `restore/legacy-website-v1`. Production deployment and DNS changes are outside this review.
+
+The user accepted the restored site visually after reviewing it locally. Release preparation for v1.0.0 leaves the accepted site unchanged. The [release checklist](RELEASE-CHECKLIST.md) records visual acceptance and the remaining legal, business copy and Cloudflare checks. Production release still requires explicit approval.

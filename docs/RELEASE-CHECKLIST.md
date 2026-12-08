@@ -1,18 +1,20 @@
-# Production release checklist
+# Production release checklist for v1.0.0
 
-PR #1 stays in draft until the release blockers below are resolved. The restoration and CI verification run locally or on GitHub Actions. This checklist is for a future, explicitly approved production release.
+PR #1 stays in draft until the release blockers below are resolved and the user explicitly approves production release. A merge to `main` can trigger Workers Builds, so obtain that approval before merging.
 
 ## Before approval
 
-- [x] Set the supplied Worker name `floorsdurka-website` in `wrangler.jsonc`.
-- [ ] In Cloudflare Workers & Pages, verify the owning account and record the active production version ID.
+- [x] Record the user's local visual acceptance of the restored site, including the layout and presentation of the photo crops.
+- [x] Set the supplied Worker name `floorsdurka-website`, configure native Previews in `wrangler.jsonc` and select Node.js 24 in `.nvmrc`.
+- [ ] In Cloudflare Workers & Pages, verify that `floorsdurka-website` is the intended production Worker in the owning account. Record its active production version ID.
 - [ ] Inventory the Worker's bindings, custom domains and routes in the dashboard. Verify the proposed configuration against the inventory and preserve the existing connections. Confirm the production hostname and HTTPS. This project review requires no DNS changes.
 - [x] The owner confirmed that Workers Builds uses `main` for production.
 - [ ] Recheck the connected repository, production branch and build settings immediately before release. Verify Node.js 24, build command `npm run build`, deploy command `npx wrangler deploy` and native Preview command `npx wrangler preview`. Confirm that native Previews are enabled and use separate build variables.
 - [ ] Set `PUBLIC_SITE_RELEASE=true` only for the approved production build. Leave it unset or false for preview builds. Check the build-time variable effective in both scopes. GitHub Actions builds a local release fixture solely to test metadata.
-- [ ] Obtain the owner's approval for the business details, all image crops, Polish copy and product names, including Nesto/Nestro.
+- [ ] Confirm the owner's approval of the business details, Polish copy and product names, including Nesto/Nestro. Visual acceptance is recorded separately above.
 - [ ] Obtain approved replacements for both legal drafts after owner and legal review of the actual hosting, email and business data flows. Replace the draft copy and review the resulting legal metadata and sitemap policy. Preserve the historical transcriptions under `docs/legacy/`. Publication remains blocked until the approved replacements are provided.
 - [ ] Review the successful CI run, its axe reports and the screenshot comparisons before moving the PR out of draft. Check that the active Worker version has a retained, known-good rollback target and record both the version ID and the associated source revision.
+- [ ] Obtain explicit production release approval for v1.0.0 after the remaining checks are complete.
 
 ## After an authorized release
 
