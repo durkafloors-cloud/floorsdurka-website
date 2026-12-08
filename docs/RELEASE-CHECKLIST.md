@@ -4,10 +4,11 @@ PR #1 stays in draft until the release blockers below are resolved. The restorat
 
 ## Before approval
 
-- [ ] In Cloudflare Workers & Pages, record the existing Worker name, owning account and active production version ID. Write the verified name into `wrangler.jsonc` in the release changes. The Worker name and version ID are still manual dependencies.
+- [x] Set the supplied Worker name `floorsdurka-website` in `wrangler.jsonc`.
+- [ ] In Cloudflare Workers & Pages, verify the owning account and record the active production version ID.
 - [ ] Inventory the Worker's bindings, custom domains and routes in the dashboard. Verify the proposed configuration against the inventory and preserve the existing connections. Confirm the production hostname and HTTPS. This project review requires no DNS changes.
 - [x] The owner confirmed that Workers Builds uses `main` for production.
-- [ ] Recheck the connected repository, production branch and build settings immediately before release. Confirm separate preview variables and preview commands in Workers Builds.
+- [ ] Recheck the connected repository, production branch and build settings immediately before release. Verify Node.js 24, build command `npm run build`, deploy command `npx wrangler deploy` and native Preview command `npx wrangler preview`. Confirm that native Previews are enabled and use separate build variables.
 - [ ] Set `PUBLIC_SITE_RELEASE=true` only for the approved production build. Leave it unset or false for preview builds. Check the build-time variable effective in both scopes. GitHub Actions builds a local release fixture solely to test metadata.
 - [ ] Obtain the owner's approval for the business details, all image crops, Polish copy and product names, including Nesto/Nestro.
 - [ ] Obtain approved replacements for both legal drafts after owner and legal review of the actual hosting, email and business data flows. Replace the draft copy and review the resulting legal metadata and sitemap policy. Preserve the historical transcriptions under `docs/legacy/`. Publication remains blocked until the approved replacements are provided.

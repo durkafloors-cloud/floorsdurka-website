@@ -32,9 +32,9 @@ Test sam uruchamia lokalny podgląd Wrangler. Aby skorzystać z zainstalowanego 
 
 ## Cloudflare Workers Builds
 
-Publikacja wymaga zgody właściciela na treść, zdjęcia oraz konfigurację i akceptacji tekstów prawnych. Przed włączeniem integracji GitHub potwierdź dokładną nazwę istniejącego Workera, ustaw ją jako `name` w [wrangler.jsonc](wrangler.jsonc) i zachowaj istniejące powiązania i trasy z konfiguracji produkcyjnej.
+Publikacja wymaga zgody właściciela na treść, zdjęcia oraz konfigurację i akceptacji tekstów prawnych. [Konfiguracja Wrangler](wrangler.jsonc) wskazuje Worker `floorsdurka-website`. Przed wydaniem sprawdź jego istniejące powiązania, domeny i trasy w panelu Cloudflare.
 
-W ustawieniach istniejącego Workera wybierz właściwe repozytorium i zweryfikuj ustawioną gałąź produkcyjną. Katalog główny to katalog repozytorium. Ustaw polecenie kompilacji na `npm run build` i polecenie wdrożenia na `npx wrangler deploy`. Konfiguracja wskazuje `dist/` jako katalog zasobów. Przed wypchnięciem gałęzi do przeglądu sprawdź, czy gałąź jest poza produkcją. Polecenia powyżej do uruchomienia lokalnego nie wykonują wdrożenia.
+W Workers Builds użyj katalogu głównego repozytorium i gałęzi produkcyjnej `main`, potwierdzonej przez właściciela. Wersję Node.js 24 wskazuje [plik .nvmrc](.nvmrc). Polecenie kompilacji to `npm run build`, polecenie wdrożenia to `npx wrangler deploy`, a polecenie natywnego podglądu to `npx wrangler preview`. Zasoby produkcji i podglądu pochodzą z `dist/`. Pusty blok `previews` włącza obsługę natywnego podglądu bez dodatkowych powiązań w repozytorium. Lokalny `npm run preview` uruchamia serwer testowy. [Ustawienia gałęzi i podglądów Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
 
 Domyślna kompilacja ma zakaz indeksowania i pustą mapę strony. Po zatwierdzeniu publikacji ustaw `PUBLIC_SITE_RELEASE=true` tylko dla produkcji. Zatwierdzenie podstron prawnych obejmuje aktualizację ich treści, znaczników indeksowania i mapy strony zgodnie z decyzją właściciela.
 

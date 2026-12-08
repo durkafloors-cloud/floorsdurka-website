@@ -1,11 +1,11 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // The account's existing Worker name must be confirmed before release.
-  // Local preview supplies a temporary name on the command line.
+  "name": "floorsdurka-website",
   "compatibility_date": "2026-12-08",
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "previews": {}
 }
