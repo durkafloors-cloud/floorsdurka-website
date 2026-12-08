@@ -37,3 +37,7 @@ Publikacja wymaga zgody właściciela na treść, zdjęcia oraz konfigurację i 
 W ustawieniach istniejącego Workera wybierz właściwe repozytorium i zweryfikuj ustawioną gałąź produkcyjną. Katalog główny to katalog repozytorium. Ustaw polecenie kompilacji na `npm run build` i polecenie wdrożenia na `npx wrangler deploy`. Konfiguracja wskazuje `dist/` jako katalog zasobów. Przed wypchnięciem gałęzi do przeglądu sprawdź, czy gałąź jest poza produkcją. Polecenia powyżej do uruchomienia lokalnego nie wykonują wdrożenia.
 
 Domyślna kompilacja ma zakaz indeksowania i pustą mapę strony. Po zatwierdzeniu publikacji ustaw `PUBLIC_SITE_RELEASE=true` tylko dla produkcji. Zatwierdzenie podstron prawnych obejmuje aktualizację ich treści, znaczników indeksowania i mapy strony zgodnie z decyzją właściciela.
+
+## Przegląd zmian
+
+Workflow **Restoration CI** sprawdza pull requesty i zmiany w `main` bez wdrażania. W sekcji **Artifacts** uruchomienia pobierz `restoration-review` z raportem Playwright, wynikami axe, zrzutami desktopowymi i mobilnymi oraz porównaniami. Lokalnie porównania zapisują się w `review/comparisons/`. [Lista kontrolna wydania](docs/RELEASE-CHECKLIST.md) opisuje wymagane zatwierdzenia, weryfikację wdrożenia i powrót do poprzedniej wersji Workera.

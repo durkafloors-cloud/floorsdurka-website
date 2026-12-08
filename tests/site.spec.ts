@@ -1,7 +1,8 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/oferta', '/kontakt', '/polityka-prywatnosci', '/klauzula-informacyjna'];
+import { captureComparisons } from './comparisons';
+import { legalPages, missingPage, pages, productionOrigin } from './routes';
 const sections = ['hero', 'features', 'experience', 'quality', 'briquettes', 'site-footer'];
 
 for (const width of [1600, 1440, 768, 390, 375]) {
@@ -36,11 +37,11 @@ for (const width of [1600, 1440, 768, 390, 375]) {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow, route).toBeLessThanOrEqual(0);
       titles.add(await page.title());
-      if (route.includes('prywatnosci') || route.includes('klauzula')) {
+      if (legalPages.includes(route)) {
         await expect(page.getByText('Projekt do weryfikacji — niezatwierdzony.')).toBeVisible();
         await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
       } else {
-        await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://floorsdurka.pl${route}`);
+        await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', productionOrigin + route);
         await expect(page.locator('header nav [aria-current=page]')).toHaveAttribute('href', route);
       }
     }
@@ -94,6 +95,7 @@ for (const width of [1600, 1440, 768, 390, 375]) {
       }
       for (const route of pages.slice(1)) {
         await page.goto(route);
+        await page.evaluate(() => document.fonts.ready);
         await page.screenshot({ path: `${directory}/${route.slice(1)}-1600.png`, fullPage: true });
       }
     }
@@ -101,21 +103,29 @@ for (const width of [1600, 1440, 768, 390, 375]) {
     expect(failures).toEqual([]);
     expect(externalRequests).toEqual([]);
     expect(await page.context().cookies()).toEqual([]);
+    if (width === 1600) {
+      const comparisonPage = await page.context().newPage();
+      try {
+        await captureComparisons(comparisonPage);
+      } finally {
+        await comparisonPage.close();
+      }
+    }
   });
 }
 
-test('Wrangler redirects, 404 and preview indexing', async ({ request }) => {
+test('Wrangler legacy redirect, 404 and legal headers', async ({ request }) => {
   const redirect = await request.get('/index.php', { maxRedirects: 0 });
   expect(redirect.status()).toBe(301);
   expect(redirect.headers().location).toBe('/');
   expect((await request.get('/index.php')).status()).toBe(200);
 
-  const missing = await request.get('/nie-ma-takiej-strony');
+  const missing = await request.get(missingPage);
   expect(missing.status()).toBe(404);
   expect(await missing.text()).toContain('Nie znaleziono strony');
 
-  const legal = await request.get('/klauzula-informacyjna');
-  expect(legal.headers()['x-robots-tag']).toBe('noindex, nofollow');
-  expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');
-  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('<loc>');
+  for (const route of legalPages) {
+    const legal = await request.get(route);
+    expect(legal.headers()['x-robots-tag']).toBe('noindex, nofollow');
+  }
 });

@@ -23,7 +23,7 @@ All 13 reference WebPs were inspected. The archive contained 21 regular files an
 
 Crop notation is width × height + x + y in source pixels. The five photo originals are missing. The screenshot crops retain compression and low-resolution detail, and Astro generates responsive variants from them. No replacement photos were sourced. The offer and contact pages, original legal URLs, Google privacy link target, social URLs and any content beyond the legal screenshots were unavailable.
 
-The recovered CSS includes Arvo and Josefin Sans declarations. The recovered Arvo regular and bold files are Latin subsets. Fontconfig inspection showed the extra Arvo cache file contains only a small Latin set and lacks the Polish extended letters advertised by the recovered CSS. The site uses the locally bundled Fontsource Arvo regular and bold. Its package includes the SIL Open Font License 1.1 and Latin faces. Letters absent in Arvo, including ą, ć, ę, ł, ń, ś, ź and ż, fall back to Georgia or the system serif and can have slightly different metrics. The redistribution notice is shipped with the fonts. No recovered builder CSS, icon fonts or scripts are used.
+The recovered CSS includes Arvo and Josefin Sans declarations. The recovered Arvo regular, bold and extra files and the bundled Fontsource Arvo regular and bold all contain `Óó` and lack `ĄĆĘŁŃŚŹŻąćęłńśźż`, as verified with `fc-scan` against all 18 uppercase and lowercase Polish diacritics. Chromium's rendered-font inspection showed Arvo for `Óó` and Liberation Serif for the other 16 at weights 400 and 700 on Linux. Georgia or the system serif can resolve differently on other systems. Mixed letter shapes and widths are most visible in large headings such as “podłogi” and can affect line breaks. The review retains Arvo and the existing fallback stack to preserve the slab-serif identity. The SIL Open Font License 1.1 notice is shipped with the fonts. The build uses no recovered builder CSS, icon fonts or scripts.
 
 ## Content and layout decisions
 
@@ -39,6 +39,8 @@ The owner should approve the copy, photo crops and product names. Before publica
 
 Confirm the actual Worker name, existing bindings, routes and production branch in the Cloudflare dashboard before connecting or updating Workers Builds. The supplied repository had no Worker config. Local preview passes a temporary Worker name. Default builds block indexing and omit sitemap URLs. A production-only `PUBLIC_SITE_RELEASE=true` setting adds canonical public pages to the sitemap. Legal drafts stay excluded pending approval. See [Workers branch configuration](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/) and [Static Assets routing](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
 
+Use the [production release checklist](RELEASE-CHECKLIST.md) for owner approvals, dashboard verification, rollout checks and rollback. The owner confirmed `main` is the production branch. The existing Worker name, bindings and custom domains remain manual configuration dependencies. Both approved replacement legal texts are still required.
+
 ## Verification
 
 | Check | Command | Result |
@@ -53,6 +55,10 @@ The initial sandboxed install could not execute the esbuild binary. The same cle
 
 ## Review evidence and PR
 
-Local evidence is in `review/screenshots/` and `review/comparisons/`. The comparison pairs show the reference on the left and the 1600 px preview on the right, scaled equally. Chrome captures are available for the five requested widths and for each secondary page. These are local review files excluded from Git and `dist/`.
+Playwright writes full-page home screenshots at 1600, 1440, 768, 390 and 375 px, plus section and secondary-page captures at 1600 px, to `review/screenshots/`. It generates 13 labeled pairs in `review/comparisons/`. Homepage comparisons show the corresponding photographic section and the reference at half width. Legal comparisons normalize both panels to 800 px and show the original excerpts beside current review drafts, which intentionally have a different layout and text. The first axe run measured the mobile footer links at 23.2 px high. A 24 px minimum fixes the targets with less than one pixel of extra height per link at that width. The homepage retains the original palette, section order and images.
 
-The local draft body is in `review/DRAFT-PR.md`. The initial repository lookup failed. After access was restored, GitHub confirmed write access to `durkafloors-cloud/floorsdurka-website` and the owner confirmed that Cloudflare Workers Builds uses `main` for production. The review branch is `restore/legacy-website-v1`.
+The [Restoration CI workflow](../.github/workflows/ci.yml) runs on pull requests and pushes to `main` with Node.js 24 and read-only repository permissions. Download `restoration-review` from the associated [Actions run](https://github.com/durkafloors-cloud/floorsdurka-website/actions/workflows/ci.yml) for the comparison pairs, full-page captures, Playwright HTML report and axe JSON attachments. Review files are excluded from Git and the deployed asset bundle.
+
+The review update passed clean `npm ci`, `npm run check`, `npm run build` and `npm test` locally. All 11 Chromium tests passed against two local Wrangler servers. Coverage includes internal link destinations and fragments, decoded image candidates and favicon, accessibility scans on all five pages and the 404 at 1440 and 390 px, and production and preview crawler metadata. The local release fixture verified that both legal drafts retain noindex metadata and headers and stay outside the sitemap. axe reports include checks that still require human judgment.
+
+[Draft PR #1](https://github.com/durkafloors-cloud/floorsdurka-website/pull/1) tracks the review on `restore/legacy-website-v1`. Production deployment and DNS changes are outside this review.

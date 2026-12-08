@@ -1,0 +1,26 @@
+# Production release checklist
+
+PR #1 stays in draft until the release blockers below are resolved. The restoration and CI verification run locally or on GitHub Actions. This checklist is for a future, explicitly approved production release.
+
+## Before approval
+
+- [ ] In Cloudflare Workers & Pages, record the existing Worker name, owning account and active production version ID. Write the verified name into `wrangler.jsonc` in the release changes. The Worker name and version ID are still manual dependencies.
+- [ ] Inventory the Worker's bindings, custom domains and routes in the dashboard. Verify the proposed configuration against the inventory and preserve the existing connections. Confirm the production hostname and HTTPS. This project review requires no DNS changes.
+- [x] The owner confirmed that Workers Builds uses `main` for production.
+- [ ] Recheck the connected repository, production branch and build settings immediately before release. Confirm separate preview variables and preview commands in Workers Builds.
+- [ ] Set `PUBLIC_SITE_RELEASE=true` only for the approved production build. Leave it unset or false for preview builds. Check the build-time variable effective in both scopes. GitHub Actions builds a local release fixture solely to test metadata.
+- [ ] Obtain the owner's approval for the business details, all image crops, Polish copy and product names, including Nesto/Nestro.
+- [ ] Obtain approved replacements for both legal drafts after owner and legal review of the actual hosting, email and business data flows. Replace the draft copy and review the resulting legal metadata and sitemap policy. Preserve the historical transcriptions under `docs/legacy/`. Publication remains blocked until the approved replacements are provided.
+- [ ] Review the successful CI run, its axe reports and the screenshot comparisons before moving the PR out of draft. Check that the active Worker version has a retained, known-good rollback target and record both the version ID and the associated source revision.
+
+## After an authorized release
+
+- Verify that Workers Builds deployed the expected source revision and Worker version. Check the configured custom domain over HTTPS and confirm that traffic reaches the intended deployment.
+- Open the homepage, Oferta, Kontakt and the approved legal routes on desktop and mobile. Verify the images, navigation, telephone and email links, and review the browser console.
+- Verify that `/index.php` redirects to `/` with HTTP 301, and that an unknown path returns the branded page with HTTP 404.
+- Check canonical URLs, production `robots.txt`, sitemap entries and the approved crawler directives for the legal routes. Verify that a non-production preview still has noindex metadata and an empty sitemap.
+- Inspect Workers Builds and Workers logs for new errors. If HTTPS, routing, assets, legal content or indexing is wrong, pause further releases and follow the rollback procedure.
+
+## Rollback
+
+In the existing Worker's Cloudflare dashboard, open **Deployments** and roll back to the recorded known-good version. Verify that the deployment sends traffic to that version on the same custom domain, then repeat the HTTP, navigation and indexing checks against it. Rollback restores a Worker version and its asset bundle. Confirm that resources required by that version are still available. Keep the affected commit and version IDs in the incident record. Coordinate a reviewed revert or follow-up fix before the next production build so Git and the deployed version converge. [Cloudflare Workers rollback procedure](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
