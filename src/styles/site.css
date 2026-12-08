@@ -109,7 +109,6 @@ address { font-style: normal; overflow-wrap: anywhere; }
 .inner-page h1 { font-size: clamp(2.1rem, 4vw, 4rem); margin-bottom: .6em; }
 .inner-page section, .inner-page > p { margin-bottom: 1.5rem; }
 .inner-page h2 { margin-bottom: .3em; }
-.review-note { max-width: 58rem; background: var(--warm); border-inline-start: .35rem solid var(--teal); padding: 1rem 1.25rem; }
 .legal-text { max-width: 64rem; }
 .legal-text p, .legal-text ol, .legal-text ul { margin-block: 1em; }
 .legal-text li { margin-block: .4em; }

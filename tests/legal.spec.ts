@@ -15,6 +15,7 @@ for (const route of legalPages) {
 
     expect((await page.goto(route))?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading.slice(2));
+    await expect(page.locator('main')).not.toContainText('Oryginalny dokument do weryfikacji prawnej.');
     const document = page.locator('.legal-text');
     expect(normalize(await document.innerText())).toBe(normalize(originalText));
     await expect(document.locator('br')).toHaveCount(lines.filter(line => line.endsWith('\\')).length);

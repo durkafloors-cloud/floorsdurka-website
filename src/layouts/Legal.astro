@@ -14,8 +14,6 @@ const { code } = await markdown.render(transcription.replace(/^# [^\r\n]+\r?\n/,
 <Site {title} {description} noindex>
   <article class="wrap inner-page">
     <h1>{title}</h1>
-    <p class="review-note"><strong>Oryginalny dokument do weryfikacji prawnej.</strong>{' '}
-      Odtworzona treść może nie odpowiadać obecnemu działaniu witryny i wymaga zatwierdzenia przed publikacją.</p>
     <div class="legal-text" set:html={code} />
     <a href="/kontakt">Kontakt z Floors Zbigniew Durka</a>
   </article>

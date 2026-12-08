@@ -31,7 +31,7 @@ The recovered CSS includes Arvo and Josefin Sans declarations. The recovered Arv
 - Normalized spacing, capitalization, punctuation and the dash-separated oak sizes. Corrected “pozawala” to “pozwala” and “pełnych auta” to “pełnych aut”. Replaced “Nazwa Strony” in the footer copyright with “Floors Zbigniew Durka” and retained the year shown in the reference. The body copy uses “Nesto” and the collage says “Nestro”. Confirm the intended product spelling.
 - Desktop comparisons show close section placement, hero photo framing and card composition. Typeface metrics and revised punctuation affect line wraps and the title width. The hero subtitle uses a darker green for readability. Footer links and contact details use white for contrast. The recovered images and crops preserve the compositions but differ in compression and sharpness. The briquettes frame is mid-section, while the full reconstructed section includes the padding visible in captures 39 and 42.
 - The header retains Home, Oferta and Kontakt. The unknown social and search controls, legacy editor button and floating back-to-top control are omitted. On narrow screens the navigation stays visible and the multi-column sections stack. There were no mobile reference captures.
-- The legal routes render the original text directly from `docs/legacy/`. The shared legal layout keeps its title and shows a review notice outside the historical text. The archived Markdown remains unchanged.
+- The legal routes render the original text directly from `docs/legacy/`, with the shared layout rendering the document title. The archived Markdown remains unchanged. The legal approval requirement is recorded in the internal release checklist.
 
 ## Restored legal documents
 
