@@ -29,7 +29,7 @@ test('release exposes only public pages to indexing', async ({ page, request }) 
     expect(response?.status()).toBe(200);
     expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, nofollow');
-    await expect(page.getByText('Projekt do weryfikacji — niezatwierdzony.')).toBeVisible();
+    await expect(page.getByText('Oryginalny dokument do weryfikacji prawnej.')).toBeVisible();
   }
 
   expect((await page.goto(releaseFixture + missingPage))?.status()).toBe(404);

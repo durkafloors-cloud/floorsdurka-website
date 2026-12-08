@@ -1,14 +1,22 @@
 ---
+import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
 import Site from './Site.astro';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+
+interface Props { title: string; description: string; transcription: string }
+const { title, description, transcription } = Astro.props;
+const markdown = await createSatteriMarkdownProcessor({
+  syntaxHighlight: false,
+  features: { gfm: false, smartPunctuation: false },
+});
+// The layout already renders the title. Render the remaining archived Markdown verbatim.
+const { code } = await markdown.render(transcription.replace(/^# [^\r\n]+\r?\n/, ''));
 ---
 <Site {title} {description} noindex>
   <article class="wrap inner-page">
     <h1>{title}</h1>
-    <p class="review-note"><strong>Projekt do weryfikacji — niezatwierdzony.</strong>
-      Treść wymaga akceptacji właściciela i weryfikacji prawnej przed publikacją.</p>
-    <div class="legal-text"><slot /></div>
+    <p class="review-note"><strong>Oryginalny dokument do weryfikacji prawnej.</strong>
+      Odtworzona treść może nie odpowiadać obecnemu działaniu witryny i wymaga zatwierdzenia przed publikacją.</p>
+    <div class="legal-text" set:html={code} />
     <a href="/kontakt">Kontakt z Floors Zbigniew Durka</a>
   </article>
 </Site>

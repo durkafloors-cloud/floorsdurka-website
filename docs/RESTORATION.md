@@ -31,15 +31,28 @@ The recovered CSS includes Arvo and Josefin Sans declarations. The recovered Arv
 - Normalized spacing, capitalization, punctuation and the dash-separated oak sizes. Corrected “pozawala” to “pozwala” and “pełnych auta” to “pełnych aut”. Replaced “Nazwa Strony” in the footer copyright with “Floors Zbigniew Durka” and retained the year shown in the reference. The body copy uses “Nesto” and the collage says “Nestro”. Confirm the intended product spelling.
 - Desktop comparisons show close section placement, hero photo framing and card composition. Typeface metrics and revised punctuation affect line wraps and the title width. The hero subtitle uses a darker green for readability. Footer links and contact details use white for contrast. The recovered images and crops preserve the compositions but differ in compression and sharpness. The briquettes frame is mid-section, while the full reconstructed section includes the padding visible in captures 39 and 42.
 - The header retains Home, Oferta and Kontakt. The unknown social and search controls, legacy editor button and floating back-to-top control are omitted. On narrow screens the navigation stays visible and the multi-column sections stack. There were no mobile reference captures.
-- Legal screenshots preserve the visible historical wording, including references to analytics, cookies, profiling and data sharing. The original Google link target is unverified and there is no evidence about text below the final visible lines of either document. Public route drafts use a conspicuous review label and contain release review notes. Their original legal copy stays in this repository under `docs/legacy/`.
+- The legal routes render the original text directly from `docs/legacy/`. The shared legal layout keeps its title and shows a review notice outside the historical text. The archived Markdown remains unchanged.
+
+## Restored legal documents
+
+The privacy policy was compared with screenshots 43–45, including the cookie and analytics paragraphs, the six processing purposes, and the final “Obowiązywanie Regulaminu” and “Kontakty” sections. The information clause was compared with screenshots 46–49, including the administrator's name, address, tax ID, telephone and email, all 11 numbered sections and the continuation of section 11. The pages retain the archived punctuation, paragraph breaks and wording, including “sensytywnych” and “nie zpseudonimizowanych”. The transcription normalizes incidental spacing and rejoins text across screenshots. The Google privacy reference appears as text because the original link destination is unavailable. Content after the last visible line of either document could not be verified and was not reconstructed.
+
+| Historical wording | Current architecture and review question |
+| --- | --- |
+| Google Analytics, cookie consent and the “ZGADZAM SIĘ” control | The restored build has no analytics, consent UI or tracking cookies. The quoted control label is part of the historical text. |
+| Profiling, online monitoring and IP or cookies as inputs | The static site implements no profiling or behavioral monitoring. Review Cloudflare request logs and other account-level features separately. |
+| Query submission and collection of name, email and city | The site has no web form or application database. Contact uses email and telephone links. Confirm what the business actually receives and retains. |
+| Data categories, legal bases, recipients, transfers, retention and rights procedures | The code does not establish these business practices. Verify them against actual hosting, correspondence and business operations before approval. |
+
+Both routes remain non-indexed and excluded from the sitemap while the restored text awaits formal approval. Rendering these historical documents does not establish legal compliance.
 
 ## Release review
 
-The owner should approve the copy, photo crops and product names. Before publication, replace the legal drafts with approved texts informed by the actual Cloudflare request logs and settings, Gmail and telephone correspondence, retention, recipients, transfers and data rights processes. The application uses no analytics, nonessential cookies, external embeds or forms. Hosting and correspondence can still involve processing personal data.
+The owner should approve the business copy and product names. Before publication, obtain approval for both legal texts based on actual Cloudflare settings, hosting and correspondence. Keep the original transcriptions available for comparison if approved revisions are required.
 
 Wrangler targets the supplied Worker name `floorsdurka-website`. The top-level static asset and routing options apply to the release and native Worker Previews. The required `previews` block is empty because this static site needs no Preview-specific runtime bindings. Existing Cloudflare bindings, routes and domains still need dashboard verification before release. Local preview passes a temporary Worker name. Default builds block indexing and omit sitemap URLs. A production-only `PUBLIC_SITE_RELEASE=true` setting adds canonical public pages to the sitemap. Legal drafts stay excluded pending approval. [Workers branch configuration](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/) · [Native Preview configuration](https://developers.cloudflare.com/workers/previews/configuration/)
 
-Use the [production release checklist](RELEASE-CHECKLIST.md) for owner approvals, dashboard verification, rollout checks and rollback. The owner confirmed `main` is the production branch. The repository specifies Node.js 24 via `.nvmrc` and documents the build, deploy and native Preview commands. Both approved replacement legal texts are still required.
+Use the [production release checklist](RELEASE-CHECKLIST.md) for owner approvals, dashboard verification, rollout checks and rollback. The owner confirmed `main` is the production branch. The repository specifies Node.js 24 via `.nvmrc` and documents the build, deploy and native Preview commands. Formal approval of the legal text intended for production is still required.
 
 ## Verification
 
@@ -55,7 +68,7 @@ The initial sandboxed install could not execute the esbuild binary. The same cle
 
 ## Review evidence and PR
 
-Playwright writes full-page home screenshots at 1600, 1440, 768, 390 and 375 px, plus section and secondary-page captures at 1600 px, to `review/screenshots/`. It generates 13 labeled pairs in `review/comparisons/`. Homepage comparisons show the corresponding photographic section and the reference at half width. Legal comparisons normalize both panels to 800 px and show the original excerpts beside current review drafts, which intentionally have a different layout and text. The first axe run measured the mobile footer links at 23.2 px high. A 24 px minimum fixes the targets with less than one pixel of extra height per link at that width. The homepage retains the original palette, section order and images.
+Playwright writes full-page home screenshots at 1600, 1440, 768, 390 and 375 px, plus section and secondary-page captures at 1600 px, to `review/screenshots/`. It generates 13 labeled pairs in `review/comparisons/`. Homepage comparisons show the corresponding photographic section and the reference at half width. Legal comparisons normalize both panels to 800 px and show the historical excerpts beside the restored text in the current site's layout. The first axe run measured the mobile footer links at 23.2 px high. A 24 px minimum fixes the targets with less than one pixel of extra height per link at that width. The homepage retains the original palette, section order and images.
 
 The [Restoration CI workflow](../.github/workflows/ci.yml) runs on pull requests and pushes to `main` with Node.js 24 and read-only repository permissions. Download `restoration-review` from the associated [Actions run](https://github.com/durkafloors-cloud/floorsdurka-website/actions/workflows/ci.yml) for the comparison pairs, full-page captures, Playwright HTML report and axe JSON attachments. Review files are excluded from Git and the deployed asset bundle.
 
@@ -64,3 +77,5 @@ The review update passed clean `npm ci`, `npm run check`, `npm run build` and `n
 [Draft PR #1](https://github.com/durkafloors-cloud/floorsdurka-website/pull/1) tracks the review on `restore/legacy-website-v1`. Production deployment and DNS changes are outside this review.
 
 The user accepted the restored site visually after reviewing it locally. Release preparation for v1.0.0 leaves the accepted site unchanged. The [release checklist](RELEASE-CHECKLIST.md) records visual acceptance and the remaining legal, business copy and Cloudflare checks. Production release still requires explicit approval.
+
+The legal restoration passed `npm run check`, `npm run build` and all 13 Playwright tests locally. The two added tests match the rendered wording against the full archived transcriptions, verify headings, lists and line breaks, and check that the documents contain no active consent controls or third-party embeds. Existing accessibility, routing, network and sitemap tests also passed.

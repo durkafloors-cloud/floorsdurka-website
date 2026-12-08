@@ -38,7 +38,7 @@ for (const width of [1600, 1440, 768, 390, 375]) {
       expect(overflow, route).toBeLessThanOrEqual(0);
       titles.add(await page.title());
       if (legalPages.includes(route)) {
-        await expect(page.getByText('Projekt do weryfikacji — niezatwierdzony.')).toBeVisible();
+        await expect(page.getByText('Oryginalny dokument do weryfikacji prawnej.')).toBeVisible();
         await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
       } else {
         await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', productionOrigin + route);

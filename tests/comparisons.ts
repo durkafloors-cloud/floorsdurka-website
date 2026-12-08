@@ -57,6 +57,6 @@ export async function captureComparisons(page: Page) {
 
   for (const frame of [43, 44, 45, 46, 47, 48, 49]) {
     const route = frame <= 45 ? 'polityka-prywatnosci' : 'klauzula-informacyjna';
-    await renderComparison(page, frame, route, 'Current legal review draft · 1600 px');
+    await renderComparison(page, frame, route, 'Restored legal text · 1600 px');
   }
 }

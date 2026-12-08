@@ -27,7 +27,7 @@ Test sam uruchamia lokalny podgląd Wrangler. Aby skorzystać z zainstalowanego 
 
 - [Treści](src/content.ts) zawierają dane firmy, menu i opisy oferty.
 - [Komponenty](src/components/) odtwarzają sekcje strony głównej. [Układy](src/layouts/) obsługują wspólną nawigację, stopkę i metadane. [Arkusz stylów](src/styles/site.css) zawiera paletę, typografię i reguły układu responsywnego.
-- [Podstrony](src/pages/) definiują ofertę, kontakt, projekty informacji prawnych oraz stronę 404. [Transkrypcje](docs/legacy/) dokumentują tekst z oryginalnych zrzutów.
+- [Podstrony](src/pages/) definiują ofertę, kontakt, odtworzone dokumenty prawne do zatwierdzenia oraz stronę 404. [Transkrypcje](docs/legacy/) są źródłem treści dokumentów prawnych.
 - [Raport](docs/RESTORATION.md) zawiera pochodzenie zdjęć, decyzje dotyczące rekonstrukcji i wyniki testów.
 
 ## Cloudflare Workers Builds
