@@ -1,0 +1,35 @@
+---
+import '@fontsource/arvo/latin-400.css';
+import '@fontsource/arvo/latin-700.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  noindex?: boolean;
+}
+const { title, description, home = false, noindex = false } = Astro.props;
+const release = import.meta.env.PUBLIC_SITE_RELEASE === 'true';
+const pathname = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/';
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Floors Durka</title>
+    <meta name="description" content={description} />
+    {(!release || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <link rel="canonical" href={new URL(pathname, Astro.site)} />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <Header {pathname} overlay={home} />
+    <main id="tresc" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

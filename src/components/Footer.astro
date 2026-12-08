@@ -1,0 +1,24 @@
+---
+import logo from '../assets/logo.jpg';
+import { navigation, legalNavigation } from '../content';
+import CompanyDetails from './CompanyDetails.astro';
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src={logo.src} width={675} height={210} alt="Floors Zbigniew Durka" loading="lazy" />
+      <CompanyDetails />
+    </div>
+    <nav aria-label="Menu w stopce">
+      <p>Menu główne</p>
+      {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <nav aria-label="Informacje prawne">
+      <p>Informacje prawne</p>
+      {legalNavigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+  </div>
+  <div class="copyright">
+    <div class="wrap">Copyright ©2022 Floors Zbigniew Durka, Wszelkie prawa zastrzeżone.</div>
+  </div>
+</footer>

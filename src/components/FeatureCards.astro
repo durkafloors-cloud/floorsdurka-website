@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import promotion from '../assets/promotion.webp';
+import floors from '../assets/floors.webp';
+import advice from '../assets/advice.webp';
+import { cards, business } from '../content';
+
+const photographs = {
+  promocje: { src: promotion, alt: 'Podłoga z długich desek dębowych' },
+  podlogi: { src: floors, alt: 'Parkiet ułożony w jodełkę' },
+  porady: { src: advice, alt: 'Biały kubek na drewnianej podłodze' },
+};
+---
+<section class="features" aria-label="Promocje, podłogi i porady">
+  <div class="wrap cards">
+    {cards.map(({ id, title, text, contact }) => (
+      <article>
+        <Image {...photographs[id]} widths={[320, photographs[id].src.width]} sizes="(max-width: 700px) min(92vw, 442px), 29vw" />
+        <h2>{title}</h2>
+        <p>{text}</p>
+        {contact && <p>Kontakt: <a href={`mailto:${business.email}`}>{business.email}</a></p>}
+      </article>
+    ))}
+  </div>
+</section>

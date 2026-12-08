@@ -1,0 +1,14 @@
+---
+import Site from './Site.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<Site {title} {description} noindex>
+  <article class="wrap inner-page">
+    <h1>{title}</h1>
+    <p class="review-note"><strong>Projekt do weryfikacji — niezatwierdzony.</strong>
+      Treść wymaga akceptacji właściciela i weryfikacji prawnej przed publikacją.</p>
+    <div class="legal-text"><slot /></div>
+    <a href="/kontakt">Kontakt z Floors Zbigniew Durka</a>
+  </article>
+</Site>

@@ -1,0 +1,8 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { business } from '../content';
+---
+<Legal title="Klauzula Informacyjna" description="Projekt klauzuli informacyjnej Floors Durka do weryfikacji.">
+  <p>Dane firmy do weryfikacji w projekcie klauzuli: {business.name}, ul. {business.street}, {business.city}, NIP {business.nip}.</p>
+  <p>Przed publikacją należy potwierdzić cele i podstawy przetwarzania, odbiorców danych, okresy przechowywania oraz zasady realizacji praw osób, których dane dotyczą.</p>
+</Legal>
