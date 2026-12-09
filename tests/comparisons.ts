@@ -60,3 +60,34 @@ export async function captureComparisons(page: Page) {
     await renderComparison(page, frame, route, 'Restored legal text · 1600 px');
   }
 }
+
+export async function captureReleaseComparison(page: Page, releaseOrigin: string, width: number) {
+  const targets = [
+    { name: 'header', route: '/', selector: '.site-header' },
+    { name: 'footer', route: '/', selector: '.site-footer' },
+    { name: 'oferta', route: '/oferta' },
+    { name: 'klauzula-informacyjna', route: '/klauzula-informacyjna' },
+    { name: 'polityka-prywatnosci', route: '/polityka-prywatnosci' },
+  ];
+  await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
+  for (const [label, origin] of [['before', 'http://127.0.0.1:8789'], ['after', releaseOrigin]]) {
+    let currentRoute = '';
+    for (const { name, route, selector } of targets) {
+      if (currentRoute !== route) {
+        const response = await page.goto(origin + route);
+        if (!response?.ok()) throw new Error(`Could not capture ${label} ${route}: ${response?.status()}`);
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await Promise.all([...document.images].map(image => {
+            image.loading = 'eager';
+            return image.decode();
+          }));
+        });
+        currentRoute = route;
+      }
+      const path = `${directory}/v1.0.1/${width}/${name}-${label}.png` as const;
+      if (selector) await page.locator(selector).screenshot({ path });
+      else await page.screenshot({ path, fullPage: true });
+    }
+  }
+}

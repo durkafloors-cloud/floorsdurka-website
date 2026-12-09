@@ -2,14 +2,14 @@
 import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
 import Site from './Site.astro';
 
-interface Props { title: string; description: string; transcription: string }
-const { title, description, transcription } = Astro.props;
+interface Props { title: string; description: string; document: string }
+const { title, description, document } = Astro.props;
 const markdown = await createSatteriMarkdownProcessor({
   syntaxHighlight: false,
   features: { gfm: false, smartPunctuation: false },
 });
-// The layout already renders the title. Render the remaining archived Markdown verbatim.
-const { code } = await markdown.render(transcription.replace(/^# [^\r\n]+\r?\n/, ''));
+// The layout already renders the title. Render the remaining Markdown verbatim.
+const { code } = await markdown.render(document.replace(/^# [^\r\n]+\r?\n/, ''));
 ---
 <Site {title} {description} noindex>
   <article class="wrap inner-page">

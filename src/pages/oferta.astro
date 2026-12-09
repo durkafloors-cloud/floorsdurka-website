@@ -1,11 +1,17 @@
 ---
 import Site from '../layouts/Site.astro';
+import { Content as WoodenFlooring } from '../content/podlogi-drewniane.md';
 import { cards, briquettes } from '../content';
+
+const advice = cards.find(card => card.id === 'porady')!;
 ---
-<Site title="Oferta" description="Podłogi dębowe, jodełki, konsultacje przy zakupie podłóg i brykiety opałowe Floors Durka.">
+<Site title="Oferta" description="Deski, jodełki, parkiety, mozaiki, listwy, chemia do podłóg i brykiety opałowe Floors Durka.">
   <article class="wrap inner-page">
     <h1>Oferta</h1>
-    {cards.map(({ id, title, text }) => <section id={id}><h2>{title}</h2><p>{text}</p></section>)}
+    <section id="podlogi" class="offer-text">
+      <WoodenFlooring />
+    </section>
+    <section id={advice.id}><h2>{advice.title}</h2><p>{advice.text}</p></section>
     <section id="brykiety"><h2>{briquettes.title}</h2><p>{briquettes.text}</p></section>
     <a class="button" href="/kontakt">Kontakt</a>
   </article>

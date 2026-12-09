@@ -27,5 +27,11 @@ export default defineConfig({
       env: { ...localEnv, PUBLIC_SITE_RELEASE: 'true' },
       timeout: 60_000,
     },
+    ...(process.env.REVIEW_BASELINE === '1' ? [{
+      command: 'npm run preview -- --assets ./review/baseline-dist --port 8789',
+      url: 'http://127.0.0.1:8789',
+      env: localEnv,
+      timeout: 60_000,
+    }] : []),
   ],
 });

@@ -1,6 +1,6 @@
 # Production release checklist for v1.0.0
 
-PR #1 stays in draft until the release blockers below are resolved and the user explicitly approves production release. A merge to `main` can trigger Workers Builds, so obtain that approval before merging.
+This checklist records the original restoration release. PR #1 was merged and v1.0.0 was deployed through Workers Builds. See the [v1.0.1 release checklist](releases/v1.0.1.md#production-release-checklist) for the current review and approval process.
 
 ## Before approval
 

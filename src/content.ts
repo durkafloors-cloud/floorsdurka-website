@@ -23,14 +23,14 @@ export const legalNavigation = [
 export const cards = [
   {
     id: 'promocje',
-    title: 'Promocje',
-    text: 'Zapraszam na promocje podłóg trójwarstwowych dębowych 14/15x150–190x1000–2200 4V, surowe i wykończone.',
+    title: 'Deski podłogowe',
+    text: 'Deski warstwowe na sklejce, trójwarstwowe i lite.',
     contact: true,
   },
   {
     id: 'podlogi',
     title: 'Podłogi',
-    text: 'Jodełki klasyczne, francuskie, węgierskie.',
+    text: 'Jodełki klasyczne, francuskie i węgierskie, parkiety oraz mozaiki.',
     contact: false,
   },
   {

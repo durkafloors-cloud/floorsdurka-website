@@ -1,12 +1,12 @@
 ---
-import logo from '../assets/logo.jpg';
+import logo from '../assets/logo.webp';
 import { navigation, legalNavigation } from '../content';
 import CompanyDetails from './CompanyDetails.astro';
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <img class="footer-logo" src={logo.src} width={675} height={210} alt="Floors Zbigniew Durka" loading="lazy" />
+      <img class="footer-logo" src={logo.src} width={logo.width} height={logo.height} alt="Floors Zbigniew Durka" loading="lazy" />
       <CompanyDetails />
     </div>
     <nav aria-label="Menu w stopce">
