@@ -155,13 +155,13 @@ test('wooden flooring publishes the supplied product ranges and keeps the existi
   for (const specification of [
     '100/120/140/160/200/220/250/300 -400',
     '400/500/600/700/900/1000/1100',
-    '10/11/13/14/15 /20',
-    '10/14/15 /15/22',
-    '50/60/70/80/100/120/150',
-    'lakiery',
+    'parkiety warstwowe, gr. 10/11/13/14/15/20',
+    'mozaiki przemysłowe, gr. 10/14/15/15/22',
+    'gr. 12/16 mm, wysokość 50/60/70/80/100/120/150',
   ]) {
     await expect(offer).toContainText(specification);
   }
+  await expect(offer.getByRole('listitem').filter({ hasText: /^preparaty do pielęgnacji$/ })).toBeVisible();
   await expect(offer.getByRole('link', { name: 'durkafloors@gmail.com' })).toHaveAttribute('href', 'mailto:durkafloors@gmail.com');
   for (const anchor of ['promocje', 'porady', 'brykiety']) {
     await expect(page.locator(`#${anchor}`)).toBeVisible();

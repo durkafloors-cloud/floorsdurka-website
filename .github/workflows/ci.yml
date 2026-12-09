@@ -15,6 +15,7 @@ jobs:
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
       PUBLIC_SITE_RELEASE: 'false'
+      REVIEW_BASELINE: ${{ ((github.event_name == 'pull_request' && github.event.pull_request.number == 2) || vars.REVIEW_BASELINE == '1') && '1' || '0' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -24,12 +25,14 @@ jobs:
           node-version: '24'
           cache: npm
       - uses: actions/checkout@v5
+        if: env.REVIEW_BASELINE == '1'
         with:
           ref: 052728ec477717b0fe89662e5ec70ff64119f895
           path: review/baseline-source
           persist-credentials: false
       - run: npm ci
       - name: Build v1.0.0 for before-and-after screenshots
+        if: env.REVIEW_BASELINE == '1'
         working-directory: review/baseline-source
         run: |
           npm ci
@@ -38,8 +41,6 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
-        env:
-          REVIEW_BASELINE: '1'
       - run: npx wrangler deploy --dry-run
         env:
           WRANGLER_SEND_METRICS: 'false'
