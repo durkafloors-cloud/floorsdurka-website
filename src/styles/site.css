@@ -137,3 +137,7 @@ address { font-style: normal; overflow-wrap: anywhere; }
 @media (max-width: 340px) {
   .header-inner { flex-wrap: wrap; justify-content: center; padding-block: .5rem; }
 }
+
+.offer-text { max-width: 64rem; overflow-wrap: anywhere; }
+.offer-text p, .offer-text ul { margin-block: .7em; }
+.offer-text h3 { margin-top: 1.4em; }

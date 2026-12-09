@@ -7,3 +7,5 @@ references/extracted/
 review/
 playwright-report/
 test-results/
+references/v1.0.1/*.docx
+references/v1.0.1/*.jpeg

@@ -23,11 +23,26 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - uses: actions/checkout@v5
+        with:
+          ref: 052728ec477717b0fe89662e5ec70ff64119f895
+          path: review/baseline-source
+          persist-credentials: false
       - run: npm ci
+      - name: Build v1.0.0 for before-and-after screenshots
+        working-directory: review/baseline-source
+        run: |
+          npm ci
+          npm run build -- --outDir ../baseline-dist
       - run: npm run check
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
+        env:
+          REVIEW_BASELINE: '1'
+      - run: npx wrangler deploy --dry-run
+        env:
+          WRANGLER_SEND_METRICS: 'false'
       - name: Upload screenshots and browser reports
         if: always()
         uses: actions/upload-artifact@v6

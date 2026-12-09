@@ -1,5 +1,5 @@
 ---
-import logo from '../assets/logo.jpg';
+import logo from '../assets/logo.webp';
 import { navigation } from '../content';
 interface Props { pathname: string; overlay?: boolean }
 const { pathname, overlay = false } = Astro.props;
@@ -7,7 +7,7 @@ const { pathname, overlay = false } = Astro.props;
 <header id="top" class:list={['site-header', { overlay }]}>
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Floors Zbigniew Durka – Home">
-      <img src={logo.src} width={675} height={210} alt="Floors Zbigniew Durka" />
+      <img src={logo.src} width={logo.width} height={logo.height} alt="Floors Zbigniew Durka" />
     </a>
     <nav aria-label="Menu główne">
       {navigation.map(({ href, label }) => (

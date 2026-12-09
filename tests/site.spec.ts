@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
-import { captureComparisons } from './comparisons';
+import { captureComparisons, captureReleaseComparison } from './comparisons';
 import { legalPages, missingPage, pages, productionOrigin } from './routes';
 const sections = ['hero', 'features', 'experience', 'quality', 'briquettes', 'site-footer'];
 
@@ -37,6 +37,14 @@ for (const width of [1600, 1440, 768, 390, 375]) {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow, route).toBeLessThanOrEqual(0);
       titles.add(await page.title());
+      for (const selector of ['header .brand img', 'footer .footer-logo']) {
+        const logo = page.locator(selector);
+        await expect(logo).toHaveAttribute('src', /logo\.[^/]+\.webp$/);
+        expect(await logo.evaluate(async (image: HTMLImageElement) => {
+          await image.decode();
+          return [image.naturalWidth, image.naturalHeight];
+        })).toEqual([748, 248]);
+      }
       if (legalPages.includes(route)) {
         await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
       } else {
@@ -102,6 +110,14 @@ for (const width of [1600, 1440, 768, 390, 375]) {
     expect(failures).toEqual([]);
     expect(externalRequests).toEqual([]);
     expect(await page.context().cookies()).toEqual([]);
+    if (process.env.REVIEW_BASELINE === '1') {
+      const reviewPage = await page.context().newPage();
+      try {
+        await captureReleaseComparison(reviewPage, baseURL!, width);
+      } finally {
+        await reviewPage.close();
+      }
+    }
     if (width === 1600) {
       const comparisonPage = await page.context().newPage();
       try {
@@ -126,5 +142,28 @@ test('Wrangler legacy redirect, 404 and legal headers', async ({ request }) => {
   for (const route of legalPages) {
     const legal = await request.get(route);
     expect(legal.headers()['x-robots-tag']).toBe('noindex, nofollow');
+  }
+});
+
+test('wooden flooring publishes the supplied product ranges and keeps the existing offer anchors', async ({ page }) => {
+  await page.goto('/oferta');
+  const offer = page.locator('#podlogi');
+  await expect(offer.getByRole('heading', { level: 3 })).toHaveText([
+    /^Deski /, /^Jodełki /, /^Parkiety /, /^Mozaiki /, /^Listwy przypodłogowe /, /^Chemia do /,
+  ]);
+  await expect(offer.getByRole('listitem')).toHaveCount(18);
+  for (const specification of [
+    '100/120/140/160/200/220/250/300 -400',
+    '400/500/600/700/900/1000/1100',
+    '10/11/13/14/15 /20',
+    '10/14/15 /15/22',
+    '50/60/70/80/100/120/150',
+    'lakiery',
+  ]) {
+    await expect(offer).toContainText(specification);
+  }
+  await expect(offer.getByRole('link', { name: 'durkafloors@gmail.com' })).toHaveAttribute('href', 'mailto:durkafloors@gmail.com');
+  for (const anchor of ['promocje', 'porady', 'brykiety']) {
+    await expect(page.locator(`#${anchor}`)).toBeVisible();
   }
 });
