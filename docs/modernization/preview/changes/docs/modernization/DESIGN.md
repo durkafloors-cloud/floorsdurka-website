@@ -6,7 +6,7 @@ Projekt zmienia warstwę wizualną i przepływ kontaktu, pozostawiając statyczn
 - Jasne tło, ciepłe odcienie drewna, ciemna zieleń nawiązująca do istniejącego logo. Szeryfowe nagłówki i bezszeryfowy tekst.
 - Bezpośrednie odnośniki telefoniczne i mailowe, bez formularza, analityki czy dodatkowych usług zewnętrznych.
 - Zdjęcia wybrane z kolekcji właściciela i kolekcji klientów; żadnych zdjęć stockowych ani wygenerowanych. Bez zdjęć przedstawiających rozpoznawalne osoby.
-- Zachowane dane kontaktowe, kompletna specyfikacja oferty, brykiety oraz treści prawne. Nie podano niesprawdzonych stażu, cen, rekomendacji i gwarancji.
+- Zachowane dane kontaktowe, kompletna specyfikacja podłóg drewnianych oraz treści prawne. Nie podano niesprawdzonych stażu, cen, rekomendacji i gwarancji.
 - Aktualne zdjęcia i opisy należy zatwierdzić przed publikacją, w tym uprawnienia do publicznego wykorzystania zdjęć klientów.
 
 ## Pochodzenie zdjęć

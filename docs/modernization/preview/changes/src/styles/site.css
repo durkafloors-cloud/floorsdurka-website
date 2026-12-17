@@ -92,11 +92,6 @@ address { font-style: normal; overflow-wrap: anywhere; }
 .quality .button.outline { background: transparent; border-color: #b7c8b7; color: white; }
 .quality .button.outline:hover { background: #345548; }
 .quality .text-link { color: white; align-self: center; }
-.briquettes { padding-block: clamp(2.8rem, 5vw, 4.5rem); background: white; }
-.briquettes-grid { display: grid; grid-template-columns: 1fr minmax(0, .56fr); align-items: center; gap: 3rem; }
-.briquettes h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin-bottom: .8rem; }
-.briquettes .actions { margin-top: 1.2rem; }
-.briquettes img { width: 100%; max-height: 230px; object-fit: contain; }
 .site-footer { background: #f0eee7; border-top: 1px solid var(--line); color: var(--ink); }
 .footer-grid { display: grid; grid-template-columns: 1.35fr .7fr 1fr; gap: 2rem; padding-block: 2.8rem; }
 .footer-logo { width: 165px; margin-bottom: 1.2rem; }
@@ -130,7 +125,7 @@ address { font-style: normal; overflow-wrap: anywhere; }
   .header-inner nav a { font-size: .89rem; }
   .brand img { width: 130px; }
   .header-call { grid-row: 1; grid-column: 2; padding: .65rem .85rem; min-height: 44px; }
-  .hero, .experience-grid, .quality-inner, .briquettes-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero, .experience-grid, .quality-inner, .contact-grid { grid-template-columns: 1fr; }
   .hero { padding-block: 2rem; gap: 1.7rem; }
   .hero-content h1 { font-size: clamp(2.7rem, 10.5vw, 4rem); }
   .desktop-break { display: none; }
@@ -144,7 +139,6 @@ address { font-style: normal; overflow-wrap: anywhere; }
   .gallery-grid img { aspect-ratio: 4 / 3; }
   .experience-image img { min-height: 220px; max-height: 320px; }
   .quality-actions { align-items: stretch; }
-  .briquettes-grid { gap: 1.5rem; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.8rem 1rem; }
   .footer-grid > div { grid-column: 1 / -1; }
 }

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 import { captureComparisons, captureReleaseComparison } from './comparisons';
 import { legalPages, missingPage, pages, productionOrigin } from './routes';
-const sections = ['hero', 'features', 'gallery', 'experience', 'quality', 'briquettes', 'site-footer'];
+const sections = ['hero', 'features', 'gallery', 'experience', 'quality', 'site-footer'];
 
 for (const width of [1600, 1440, 768, 390, 375]) {
   test(`all routes and navigation at ${width}px`, async ({ page, baseURL }) => {
@@ -41,6 +41,7 @@ for (const width of [1600, 1440, 768, 390, 375]) {
         const logo = page.locator(selector);
         await expect(logo).toHaveAttribute('src', /logo\.[^/]+\.webp$/);
         expect(await logo.evaluate(async (image: HTMLImageElement) => {
+          image.loading = 'eager';
           await image.decode();
           return [image.naturalWidth, image.naturalHeight];
         })).toEqual([748, 248]);
@@ -80,14 +81,8 @@ for (const width of [1600, 1440, 768, 390, 375]) {
     await page.locator('header').getByRole('link', { name: 'Realizacje' }).click();
     await expect(page).toHaveURL('/#realizacje');
     await expect(page.locator('#realizacje figure')).toHaveCount(4);
+    await expect(page.locator('main:has(> .quality:last-child) + footer')).toBeVisible();
     await expect(page.locator('.quality a[href="mailto:durkafloors@gmail.com"]')).toBeVisible();
-    await page.goto('/');
-    await page.getByRole('link', { name: 'Informacje', exact: true }).click();
-    await expect(page).toHaveURL('/oferta#brykiety');
-    await page.goto('/');
-    await page.getByRole('link', { name: 'Szczegóły', exact: true }).click();
-    await expect(page).toHaveURL('/kontakt');
-    await page.goto('/');
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map(image => {
@@ -132,6 +127,17 @@ for (const width of [1600, 1440, 768, 390, 375]) {
   });
 }
 
+test('the homepage and offer exclude fuel products', async ({ page }) => {
+  const fuelProducts = /brykiet|piny\s+kay|\bruf\b|\bnest(?:r)?o\b|pellet|podpałk/i;
+
+  for (const route of ['/', '/oferta']) {
+    await page.goto(route);
+    await expect(page.locator('body')).not.toContainText(fuelProducts);
+    await expect(page.locator('meta[name=description]')).not.toHaveAttribute('content', fuelProducts);
+    await expect(page.locator('.briquettes, #brykiety, a[href$="#brykiety"], img[src*="briquettes"]')).toHaveCount(0);
+  }
+});
+
 test('Wrangler legacy redirect, 404 and legal headers', async ({ request }) => {
   const redirect = await request.get('/index.php', { maxRedirects: 0 });
   expect(redirect.status()).toBe(301);
@@ -166,7 +172,7 @@ test('wooden flooring publishes the supplied product ranges and keeps the existi
   }
   await expect(offer.getByRole('listitem').filter({ hasText: /^preparaty do pielęgnacji$/ })).toBeVisible();
   await expect(offer.getByRole('link', { name: 'durkafloors@gmail.com' })).toHaveAttribute('href', 'mailto:durkafloors@gmail.com');
-  for (const anchor of ['promocje', 'porady', 'brykiety']) {
+  for (const anchor of ['promocje', 'porady']) {
     await expect(page.locator(`#${anchor}`)).toBeVisible();
   }
 });

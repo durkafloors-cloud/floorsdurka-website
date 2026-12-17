@@ -56,8 +56,3 @@ export const experience = [
     text: 'Nie ma rzeczy niemożliwych, dlatego podejmujemy każde wyzwanie i indywidualny dobór oferty pozwala zaspokoić każde oczekiwanie klientów.',
   },
 ];
-
-export const briquettes = {
-  title: 'Brykiety Opałowe',
-  text: 'Brykiety Piny Kay, Ruf, Nesto – Walec, Pellet, Podpałka – realizacje pełnych aut od 24 palet',
-};
