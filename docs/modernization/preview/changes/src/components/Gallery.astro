@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import interior from '../assets/modern/client-interior.webp';
+import classic from '../assets/modern/client-classic.webp';
+import mosaic from '../assets/modern/client-mosaic.webp';
+import sport from '../assets/modern/client-sport.webp';
+const projects = [
+  { src: interior, title: 'Jasne drewno w domu', alt: 'Jasna drewniana podłoga w salonie z kremowymi meblami' },
+  { src: classic, title: 'Klasyczne wzornictwo', alt: 'Geometryczny drewniany parkiet we wnętrzu z kolumnami' },
+  { src: mosaic, title: 'Dekoracyjny parkiet', alt: 'Drewniany parkiet o geometrycznych wzorach przy schodach' },
+  { src: sport, title: 'Obiekty sportowe', alt: 'Drewniana podłoga na hali sportowej z liniami boiska' },
+];
+---
+<section class="gallery section-spacing" id="realizacje" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">Zdjęcia klientów</p><h2 id="gallery-title">Drewno w prawdziwych wnętrzach.</h2></div><p>Podłogi dostarczone klientom – od wnętrz mieszkalnych po obiekty sportowe.</p></div>
+    <div class="gallery-grid">
+      {projects.map(project => (
+        <figure>
+          <Image src={project.src} alt={project.alt} widths={[480, 960]} sizes="(max-width: 760px) 92vw, 44vw" />
+          <figcaption>{project.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

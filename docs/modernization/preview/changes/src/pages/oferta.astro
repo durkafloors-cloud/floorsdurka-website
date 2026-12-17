@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import { Content as WoodenFlooring } from '../content/podlogi-drewniane.md';
+import { cards, briquettes, business } from '../content';
+const advice = cards.find(card => card.id === 'porady')!;
+---
+<Site title="Oferta" description="Deski, jodełki, parkiety, mozaiki, listwy, chemia do podłóg i brykiety opałowe Floors Durka.">
+  <article class="wrap inner-page">
+    <p class="eyebrow">Dystrybucja podłóg drewnianych</p>
+    <h1>Oferta</h1>
+    <p class="lead">Drewno do wnętrz mieszkalnych, komercyjnych i sportowych. Dobierzmy odpowiedni materiał do Twojej inwestycji.</p>
+    <div class="offer-intro actions">
+      <a class="button" href={business.tel}>Zapytaj o wycenę: {business.phone}</a>
+      <a class="text-link" href="/#realizacje">Zobacz zdjęcia klientów <span aria-hidden="true">↗</span></a>
+    </div>
+    <section id="podlogi" class="offer-text">
+      <WoodenFlooring />
+    </section>
+    <section id={advice.id}><h2>{advice.title}</h2><p>{advice.text}</p></section>
+    <section id="brykiety"><h2>{briquettes.title}</h2><p>{briquettes.text}</p></section>
+    <a class="button" href="/kontakt">Kontakt</a>
+  </article>
+</Site>

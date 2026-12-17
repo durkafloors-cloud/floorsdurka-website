@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import CompanyDetails from '../components/CompanyDetails.astro';
+import { business } from '../content';
+---
+<Site title="Kontakt" description="Adres, telefon i e-mail Floors Zbigniew Durka w Grodzisku Wielkopolskim.">
+  <article class="wrap inner-page">
+    <p class="eyebrow">Kontakt bezpośredni</p>
+    <h1>Porozmawiajmy o podłogach.</h1>
+    <p class="lead">Zbigniew Durka · Doradztwo, dobór materiału i wycena.</p>
+    <div class="contact-grid">
+      <section class="contact-card">
+        <h2>Zadzwoń lub napisz</h2>
+        <p>Podaj rodzaj podłogi, przybliżony metraż oraz miejsce inwestycji. Jeśli nie wiesz, co wybrać, zacznijmy od rozmowy.</p>
+        <div class="actions">
+          <a class="button" href={business.tel}>{business.phone}</a>
+          <a class="text-link" href={`mailto:${business.email}`}>{business.email}</a>
+        </div>
+      </section>
+      <section class="contact-card"><h2>Dane firmy</h2><CompanyDetails /></section>
+    </div>
+  </article>
+</Site>

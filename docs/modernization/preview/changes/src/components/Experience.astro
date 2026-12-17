@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import detail from '../assets/modern/detail.webp';
+import { business } from '../content';
+---
+<section class="experience section-spacing" aria-labelledby="experience-title">
+  <div class="wrap experience-grid">
+    <figure class="experience-image">
+      <Image src={detail} widths={[480, 960]} sizes="(max-width: 760px) 92vw, 42vw" alt="Zbliżenie na charakterystyczne usłojenie naturalnego drewna" />
+    </figure>
+    <div class="experience-content">
+      <p class="eyebrow">Osobiste doradztwo</p>
+      <h2 id="experience-title">Podłogi to moja specjalność.</h2>
+      <p>Od lat zajmuję się podłogami drewnianymi. Wspieram klientów w wyborze materiału, dopasowaniu parametrów i wykończenia oraz przygotowaniu wyceny.</p>
+      <ul class="service-list">
+        <li>Indywidualny dobór podłogi do inwestycji</li>
+        <li>Wycena i konsultacja techniczna</li>
+        <li>Polecenie profesjonalnych firm montażowych</li>
+      </ul>
+      <p><strong>Zbigniew Durka</strong></p>
+      <a class="button" href={`mailto:${business.email}`}>Zapytaj o swoją podłogę <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

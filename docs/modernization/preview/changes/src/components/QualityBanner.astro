@@ -1,0 +1,17 @@
+---
+import { business } from '../content';
+---
+<section class="quality section-spacing" aria-labelledby="quality-title">
+  <div class="wrap quality-inner">
+    <div>
+      <p class="eyebrow">Kontakt bezpośredni</p>
+      <h2 id="quality-title">Porozmawiajmy o Twojej podłodze.</h2>
+      <p>Masz projekt, szukasz inspiracji lub potrzebujesz wyceny? Opowiedz mi o swojej inwestycji.</p>
+    </div>
+    <div class="quality-actions">
+      <a class="button" href={business.tel}>Zadzwoń: {business.phone}</a>
+      <a class="button outline" href={`mailto:${business.email}`}>Napisz e-mail <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/kontakt">Dane kontaktowe <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

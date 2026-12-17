@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/modern/hero.webp';
+import { business } from '../content';
+---
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <p class="eyebrow">Podłogi drewniane · Dystrybucja i doradztwo</p>
+    <h1 id="hero-title">Piękno drewna.<br />Dobry wybór<br class="desktop-break" /> na lata.</h1>
+    <p class="hero-intro">Pomagam wybrać podłogę, która pasuje do wnętrza i jego przeznaczenia. Deski, jodełki, parkiety i mozaiki – z doświadczeniem i indywidualnym podejściem.</p>
+    <div class="actions">
+      <a class="button" href={business.tel}>Zadzwoń: {business.phone}</a>
+      <a class="text-link" href="/oferta">Zobacz ofertę <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-signature"><span class="signature-line" aria-hidden="true"></span><div><strong>Zbigniew Durka</strong><small>Floors · Grodzisk Wielkopolski</small></div></div>
+  </div>
+  <figure class="hero-figure">
+    <Image src={hero} widths={[640, 960, 1600]} sizes="(max-width: 760px) 92vw, 56vw" alt="Jasna drewniana jodełka w salonie z grafitową sofą" loading="eager" fetchpriority="high" />
+    <figcaption>Naturalne drewno we wnętrzu · Zdjęcie z kolekcji Floors</figcaption>
+  </figure>
+</section>
